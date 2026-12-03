@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>استمارة SushiYou</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=DM+Sans:wght@500;700&display=swap">
+<style>
+/* Layout: a lab "brief sheet" — one RTL column, each section a FIG. plate; 7-square progress puzzle that fills as sections are answered */
+:root{--bg:#EAEAE8;--card:#F4F4F2;--ink:#111;--mute:#5a5a5a;--line:#11111122;--red:#C92720;--navy:#1F2A44;--on:#fff;--grid:#11111110;
+--ar:'Cairo',Tahoma,sans-serif;--num:'Anton',Impact,sans-serif;--lat:'DM Sans',Arial,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--card:#1d2027;--ink:#ECECEA;--mute:#a4a4a4;--line:#ffffff22;--red:#E0453D;--navy:#22304f;--on:#fff;--grid:#ffffff0c;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#15171c;--card:#1d2027;--ink:#ECECEA;--mute:#a4a4a4;--line:#ffffff22;--red:#E0453D;--navy:#22304f;--on:#fff;--grid:#ffffff0c;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--ar);direction:rtl;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px;
+background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
+.w{max-width:760px;margin:0 auto}
+.lat{font-family:var(--lat);direction:ltr;unicode-bidi:isolate}
+header{background:var(--navy);color:var(--on);margin:0 calc(-1*max(16px,env(safe-area-inset-left,0px))) 0 calc(-1*max(16px,env(safe-area-inset-right,0px)));position:relative;overflow:hidden;
+background-image:linear-gradient(#ffffff10 1px,transparent 1px),linear-gradient(90deg,#ffffff10 1px,transparent 1px);background-size:48px 48px}
+header .in{max-width:760px;margin:0 auto;padding:48px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px));position:relative}
+.cm{position:absolute;width:22px;height:22px;border:solid #ffffff80}
+.cm.a{top:14px;right:14px;border-width:2px 2px 0 0}.cm.b{top:14px;left:14px;border-width:2px 0 0 2px}.cm.c{bottom:14px;right:14px;border-width:0 2px 2px 0}.cm.d{bottom:14px;left:14px;border-width:0 0 2px 2px}
+.fig{font-family:var(--lat);font-weight:700;font-size:12px;letter-spacing:3px;opacity:.75}
+h1{font-size:clamp(30px,6vw,46px);font-weight:900;line-height:1.35;margin:16px 0 18px;text-wrap:balance}
+h1 .hl{display:inline-block;background:var(--on);color:var(--navy);padding:2px 14px 8px;margin-top:10px;line-height:1.3}
+header p{font-size:17px;line-height:1.9;opacity:.9;margin:0;max-width:600px}
+.meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px;font-size:14px}
+.meta span{border:1px solid #ffffff55;padding:4px 12px}
+.pz{position:absolute;left:28px;bottom:34px;display:grid;grid-template-columns:repeat(2,28px);gap:4px;opacity:.9}
+.pz i{width:28px;height:28px;background:#ffffff30}.pz i:last-child{background:var(--red)}
+@media (max-width:560px){.pz{display:none}}
+
+.prog{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);padding:12px 0;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:14px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--bg)}
+.tiles{display:flex;gap:4px}.tiles i{width:18px;height:18px;border:1.5px solid var(--ink);transition:background .25s}
+.tiles i.on{background:var(--ink)}.tiles i.full{background:var(--red);border-color:var(--red)}
+.prog span{font-size:13px;color:var(--mute)}
+
+.sec{margin-top:48px}
+.sh{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;border-bottom:2px solid var(--ink);padding-bottom:10px}
+.sh .l{display:flex;align-items:center;gap:12px}
+.sh .n{font-family:var(--num);font-size:22px;background:var(--red);color:#fff;width:42px;height:42px;display:flex;align-items:center;justify-content:center}
+.sh h2{font-size:22px;font-weight:900;margin:0}
+.sh .f{font-family:var(--lat);font-weight:700;font-size:11px;letter-spacing:2.5px;color:var(--mute)}
+.q{background:var(--card);border:1px solid var(--line);padding:22px 20px 20px;margin-top:14px;position:relative}
+.q::before{content:attr(data-k);position:absolute;top:8px;left:12px;font-family:var(--lat);font-size:10px;letter-spacing:2px;color:var(--mute)}
+.q legend,.q label.t{font-weight:700;font-size:17px;line-height:1.7;padding:0;margin-bottom:6px;display:block}
+.q .h{font-size:14px;color:var(--mute);margin:0 0 12px;line-height:1.8}
+.q .h.note{border-right:3px solid var(--red);padding-right:10px;color:var(--ink)}
+fieldset{border:0;margin:0;padding:0;min-width:0}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:8px}
+.opt{display:flex;align-items:flex-start;gap:10px;border:1.5px solid var(--line);padding:11px 12px;cursor:pointer;font-size:15px;line-height:1.7;background:var(--bg);min-width:0}
+.opt:hover{border-color:var(--ink)}
+.opt input{appearance:none;flex:0 0 18px;width:18px;height:18px;margin-top:4px;border:1.5px solid var(--ink);background:transparent;display:grid;place-content:center;cursor:pointer}
+.opt input::after{content:"";width:10px;height:10px;background:var(--red);transform:scale(0);transition:transform .15s}
+.opt input:checked::after{transform:scale(1)}
+.opt input:checked{border-color:var(--red)}
+.opt:has(input:checked){border-color:var(--red);box-shadow:inset 0 0 0 1px var(--red)}
+.opt small{display:block;color:var(--mute);font-size:13px}
+input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:11px 12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:0}
+input:focus-visible,textarea:focus-visible,.opt:focus-within{outline:2px solid var(--red);outline-offset:1px}
+textarea{min-height:90px;resize:vertical}
+.xl{display:block;margin:14px 0 6px;font-size:14px;font-weight:600;color:var(--mute)}.xl span{font-weight:400}
+textarea.x{min-height:56px}
+.other{margin-top:8px}
+.req{color:var(--red)}
+
+.end{margin-top:48px;background:var(--navy);color:var(--on);padding:30px 22px;position:relative}
+.end .pz2{display:grid;grid-template-columns:repeat(2,34px);gap:0;margin-bottom:16px}
+.end .pz2 i{width:34px;height:34px;background:#fff}.end .pz2 i:last-child{background:var(--red)}
+.end h2{margin:0 0 8px;font-size:24px;font-weight:900}
+.end p{margin:0 0 18px;line-height:1.9;opacity:.9}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--red);color:#fff;border:0;font:inherit;font-weight:900;font-size:18px;padding:14px 24px;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid #ffffff80;font-weight:700;font-size:15px;padding:10px 16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.msg{margin-top:14px;font-size:15px;min-height:1em;color:#ffd0cc}
+footer{margin-top:28px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mute)}
+footer .nm{font-family:var(--num);letter-spacing:2px;color:var(--ink);font-size:16px}
+@media (prefers-reduced-motion:reduce){.tiles i,.opt input::after{transition:none}}
+</style>
+
+</head>
+<body>
+<header><i class="cm a"></i><i class="cm b"></i><i class="cm c"></i><i class="cm d"></i>
+<div class="in">
+<div class="fig">FIG. 00 — SUSHIYOU · SOUFIANE SHIHANI</div>
+<h1>لنفهم رؤيتك<br><span class="hl">قبل أن نبني الاستراتيجية</span></h1>
+<p>أسئلة قصيرة، كلها اختيارات. اختر ما يناسبك، وإن أردت أن تضيف شيئاً فاكتبه في خانة «معلومات إضافية» تحت السؤال. وإن لم تكن متأكداً فاختر «لست متأكداً»، فهذا أيضاً جواب مفيد.</p>
+<div class="meta"><span>المدة: نحو 5 دقائق</span><span>تصل الإجابات مباشرة إلى سفيان عبر واتساب</span></div>
+<div class="pz" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+</div></header>
+
+<div class="w">
+<div class="prog"><div class="tiles" id="tiles"></div><span id="pt"></span></div>
+<form id="f" novalidate></form>
+
+<div class="end">
+<div class="pz2" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+<h2>اكتملت الصورة. شكراً لك.</h2>
+<p>اضغط على الزر ليُفتح واتساب وفيه إجاباتك جاهزة، ثم أرسل الرسالة كما هي. بعدها نبني على إجاباتك استراتيجية الإعلانات والعروض لـ SushiYou.</p>
+<div class="row">
+<a class="btn" id="send" href="#" target="_blank" rel="noopener">أرسل الإجابات عبر واتساب ←</a>
+<button class="btn ghost" type="button" id="copy">نسخ الإجابات</button>
+</div>
+<div class="msg" id="err"></div>
+</div>
+<footer><span class="nm lat">SOUFIANE SHIHANI</span><span class="lat">shihanisoufiane.com</span></footer>
+</div>
+
+<script>
+const S=[
+{t:"الطلبات اليوم",f:"ORDERS",q:[
+{id:"orders",type:"radio",l:"كم طلباً يصلك في اليوم في المتوسط؟",o:["أقل من 10","من 10 إلى 20","من 20 إلى 40","أكثر من 40","لست متأكداً"]},
+{id:"basket",type:"radio",l:"ما متوسط قيمة الطلب الواحد؟",o:["أقل من 150 درهم","من 150 إلى 200 درهم","من 200 إلى 300 درهم","أكثر من 300 درهم","لست متأكداً"]},
+{id:"source",type:"check",l:"من أين يأتي أغلب زبائنك اليوم؟",h:"اختر كل ما ينطبق.",o:["إنستغرام","فيسبوك","زبائن قدامى يطلبون مباشرة على واتساب","Glovo أو تطبيقات التوصيل","توصية من الأصدقاء والعائلة","لست متأكداً"]},
+{id:"cust",type:"check",l:"من هم الزبائن الذين يطلبون منك أكثر؟",h:"اختر ثلاثة على الأكثر.",max:3,o:["العائلات","الطلبة","الشباب","الأزواج","الموظفون والمكاتب","السياح والأجانب","المغاربة المقيمون بالخارج","لست متأكداً"]}
+]},
+{t:"القدرة والتوصيل",f:"CAPACITY",q:[
+{id:"cap",type:"radio",l:"كم طلباً تستطيع تحضيره وتوصيله في اليوم دون تأخير؟",o:["أقل من 20","من 20 إلى 40","من 40 إلى 80","أكثر من 80","لست متأكداً"]},
+{id:"staff",type:"radio",l:"إذا زادت الطلبات، هل يمكنك أن تضيف عاملين جدداً؟",o:["نعم، بسرعة","نعم، لكن يحتاج ذلك بعض الوقت","ربما، حسب عدد الطلبات","لا، ليس الآن"]},
+{id:"time",type:"radio",l:"كم تستغرق مدة التوصيل داخل طنجة في المتوسط؟",o:["أقل من 30 دقيقة","من 30 إلى 45 دقيقة","من 45 إلى 60 دقيقة","أكثر من ساعة","تختلف كثيراً حسب الحي"]}
+]},
+{t:"العروض والمواسم",f:"OFFERS",q:[
+{id:"offer",type:"check",l:"ما العرض الذي تريد أن نعتمد عليه في الإعلانات؟",h:"اختر كل ما ينطبق.",o:["التوصيل المجاني","موهيتو هدية","الاثنان معاً","أنا منفتح على تجربة عروض أخرى","لست متأكداً"]},
+{id:"occasions",type:"radio",l:"هل يمكنك أن تقدّم عروضاً خاصة في المناسبات؟",h:"مثل رأس السنة وعيد الحب ورمضان.",o:["نعم، بكل سهولة","نعم، في بعض المناسبات فقط","لا","لست متأكداً"]},
+{id:"season",type:"check",l:"ما المواسم التي يكثر فيها العمل؟",h:"اختر كل ما ينطبق.",o:["الصيف","رمضان","رأس السنة","العطل المدرسية","نهاية الأسبوع","لا فرق كبير","لست متأكداً"]}
+]},
+{t:"الإعلانات",f:"ADS",q:[
+{id:"ads",type:"radio",l:"ما الميزانية الشهرية التي تستطيع أن تخصّصها للإعلانات؟",note:"يُدفع هذا المبلغ مباشرة لميتا (فيسبوك وإنستغرام) من بطاقتك، وهو منفصل عن أتعاب التسويق.",o:["أقل من 3,000 درهم","3,000 درهم <small>100 درهم في اليوم كما اتفقنا</small>","من 3,000 إلى 6,000 درهم","أكثر من 6,000 درهم","لست متأكداً"]}
+]},
+{t:"الرؤية",f:"VISION",q:[
+{id:"goal",type:"check",l:"ما هدفك الأساسي هذه السنة؟",h:"اختر خيارين على الأكثر.",max:2,o:["طلبات أكثر كل يوم","زبائن جدد","زبائن يعودون للطلب مرة أخرى","أن تصبح SushiYou معروفة في طنجة","فتح مطبخ أو فرع ثانٍ","التوسع إلى مدينة أخرى"]},
+{id:"success",type:"check",l:"ماذا يعني النجاح بالنسبة إليك؟",h:"اختر خيارين على الأكثر.",max:2,o:["عدد ثابت من الطلبات كل يوم","ربح أكبر من كل طلب","أن يختارنا الناس قبل المنافسين","فريق أكبر ومشروع أكبر","وقت أقل في التسيير اليومي"]},
+{id:"fear",type:"check",l:"ما الذي يقلقك أكثر؟",h:"اختر خيارين على الأكثر.",max:2,o:["صرف المال على إعلانات لا تبيع","ضغط الطلبات وتأخّر التوصيل","المنافسة على الأسعار","الطلبات غير الجدية على واتساب","قلّة الصور والفيديوهات الجيدة","ضيق الوقت"]},
+{id:"more",type:"area",l:"هل هناك شيء آخر تريد أن نعرفه عن مشروعك؟",h:"اختياري."}
+]}
+];
+const f=document.getElementById('f');let total=0,k=0;
+S.forEach((s,i)=>{const sec=document.createElement('section');sec.className='sec';sec.dataset.s=i;
+sec.innerHTML=`<div class="sh"><div class="l"><span class="n">${i+1}</span><h2>${s.t}</h2></div><span class="f">FIG. 0${i+1} — ${s.f}</span></div>`;
+s.q.forEach(q=>{total++;k++;const d=document.createElement('div');d.className='q';d.dataset.id=q.id;d.dataset.k='Q'+String(k).padStart(2,'0');
+const req=q.req?' <span class="req">*</span>':'';const h=(q.note?`<p class="h note">${q.note}</p>`:'')+(q.h?`<p class="h">${q.h}</p>`:'');
+if(q.type==='area'){d.innerHTML=`<label class="t" for="${q.id}">${q.l}</label>${h}<textarea id="${q.id}" name="${q.id}"></textarea>`}
+else{const it=q.type==='radio'?'radio':'checkbox';
+d.innerHTML=`<fieldset><legend>${q.l}${req}</legend>${h}<div class="opts">${q.o.map((o,j)=>`<label class="opt"><input type="${it}" name="${q.id}" id="${q.id}_${j}" value="${j}"><span>${o}</span></label>`).join('')}</div>${q.other?`<input type="text" class="other" id="${q.id}_other" placeholder="أخرى؟ اكتبها هنا">`:''}<label class="xl" for="${q.id}_x">معلومات إضافية <span>(اختياري)</span></label><textarea class="x" id="${q.id}_x" rows="2"></textarea></fieldset>`;
+if(q.max)d.addEventListener('change',e=>{if(d.querySelectorAll('input[type=checkbox]:checked').length>q.max)e.target.checked=false;});}
+sec.appendChild(d);});f.appendChild(sec);});
+const tiles=document.getElementById('tiles');S.forEach(()=>tiles.appendChild(document.createElement('i')));
+const strip=h=>h.replace(/<small>.*?<\/small>/g,'').trim();
+function val(q){if(q.type==='area')return document.getElementById(q.id).value.trim();
+let v=[...document.querySelectorAll(`input[name="${q.id}"]:checked`)].map(x=>strip(q.o[+x.value])).join('، ');
+const o=document.getElementById(q.id+'_other');if(o&&o.value.trim())v+=(v?'، ':'')+o.value.trim();const x=document.getElementById(q.id+'_x');if(x&&x.value.trim())v+=(v?'\n  ':'')+'معلومات إضافية: '+x.value.trim();return v}
+function answers(){const out=[];S.forEach((s,i)=>{out.push(`\n*${i+1}. ${s.t}*`);s.q.forEach(q=>{out.push(`- ${q.l}\n  ${val(q)||'—'}`)})});return 'استمارة SushiYou: الرؤية والأولويات\n'+out.join('\n')}
+function prog(){let done=0;S.forEach((s,i)=>{const n=s.q.filter(q=>val(q)).length;done+=n;const t=tiles.children[i];t.className=n===s.q.length?'full':n?'on':''});
+document.getElementById('pt').textContent=`الأسئلة المُجاب عنها: ${done} / ${total}`}
+f.addEventListener('input',prog);f.addEventListener('change',prog);prog();
+function check(){const miss=S.flatMap(s=>s.q).filter(q=>q.req&&!val(q));const e=document.getElementById('err');
+if(miss.length){e.textContent='أجب أولاً عن السؤال المعلَّم بـ *: '+miss.map(q=>q.l).join('، ');document.querySelector(`[data-id="${miss[0].id}"]`).scrollIntoView({behavior:'smooth',block:'center'});return false}e.textContent='';return true}
+const send=document.getElementById('send');
+send.addEventListener('click',e=>{if(!check()){e.preventDefault();return}send.href='https://wa.me/212708501528?text='+encodeURIComponent(answers())});
+document.getElementById('copy').addEventListener('click',()=>{const t=answers(),e=document.getElementById('err');
+navigator.clipboard.writeText(t).then(()=>{e.textContent='تم نسخ الإجابات. الصقها في واتساب ثم أرسلها.'}).catch(()=>{e.textContent='تعذّر النسخ التلقائي. استعمل زر واتساب بدلاً منه.'})});
+</script>
+
+</body>
+</html>
