@@ -8,10 +8,8 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Anton&family=DM+Sans:wght@500;700&display=swap">
 <style>
 /* Layout: a lab "brief sheet" — one RTL column, each section a FIG. plate; 7-square progress puzzle that fills as sections are answered */
-:root{--bg:#EAEAE8;--card:#F4F4F2;--ink:#111;--mute:#5a5a5a;--line:#11111122;--red:#C92720;--navy:#1F2A44;--on:#fff;--grid:#11111110;
+:root{color-scheme:light;--bg:#EAEAE8;--card:#F4F4F2;--ink:#111;--mute:#5a5a5a;--line:#11111122;--red:#C92720;--navy:#1F2A44;--on:#fff;--grid:#11111110;
 --ar:'Cairo',Tahoma,sans-serif;--num:'Anton',Impact,sans-serif;--lat:'DM Sans',Arial,sans-serif}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#15171c;--card:#1d2027;--ink:#ECECEA;--mute:#a4a4a4;--line:#ffffff22;--red:#E0453D;--navy:#22304f;--on:#fff;--grid:#ffffff0c;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#15171c;--card:#1d2027;--ink:#ECECEA;--mute:#a4a4a4;--line:#ffffff22;--red:#E0453D;--navy:#22304f;--on:#fff;--grid:#ffffff0c;color-scheme:dark}
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--ink);font-family:var(--ar);direction:rtl;margin:0;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 60px;
 background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:48px 48px}
